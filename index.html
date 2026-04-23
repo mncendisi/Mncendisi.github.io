@@ -1,0 +1,128 @@
+using System;
+
+class TuckshopDemo
+{
+    static void Main()
+    {
+        // Arrays to store stock - APDB101 Ch4
+        string[] itemName = new string[10];
+        int[] itemQty = new int[10];
+        double[] itemPrice = new double[10];
+        int itemCount = 0; // how many items we have
+
+        int choice = 0;
+
+        // Main menu loop - APDB101 Ch3
+        while (choice!= 4)
+        {
+            Console.WriteLine("\n=== DUT Tuckshop Demo ===");
+            Console.WriteLine("1. Add Stock");
+            Console.WriteLine("2. Sell Item");
+            Console.WriteLine("3. Show Stock");
+            Console.WriteLine("4. Exit");
+            Console.Write("Choose 1-4: ");
+
+            // VALIDATION 1: Empty + Type check
+            string input = Console.ReadLine();
+            if (input == "")
+            {
+                Console.WriteLine("Cannot be empty!");
+                continue; // go back to menu
+            }
+
+            try
+            {
+                choice = int.Parse(input); // try convert
+            }
+            catch
+            {
+                Console.WriteLine("Enter numbers 1-4 only!");
+                continue;
+            }
+
+            // VALIDATION 2: Range check
+            if (choice < 1 || choice > 4)
+            {
+                Console.WriteLine("Choose 1-4 only!");
+                continue;
+            }
+
+            // Switch for menu - APDB101 Ch2
+            switch (choice)
+            {
+                case 1: // Add Stock
+                    if (itemCount >= 10)
+                    {
+                        Console.WriteLine("Stock full! Demo only allows 10 items.");
+                        break;
+                    }
+
+                    Console.Write("Item name: ");
+                    itemName[itemCount] = Console.ReadLine();
+
+                    Console.Write("Quantity: ");
+                    try { itemQty[itemCount] = int.Parse(Console.ReadLine()); }
+                    catch { Console.WriteLine("Qty must be number!"); break; }
+
+                    Console.Write("Price R: ");
+                    try { itemPrice[itemCount] = double.Parse(Console.ReadLine()); }
+                    catch { Console.WriteLine("Price must be number!"); break; }
+
+                    itemCount++;
+                    Console.WriteLine("Item added!");
+                    break;
+
+                case 2: // Sell Item
+                    if (itemCount == 0)
+                    {
+                        Console.WriteLine("No stock to sell!");
+                        break;
+                    }
+
+                    Console.Write("Enter item name to sell: ");
+                    string sellName = Console.ReadLine();
+                    bool found = false;
+
+                    // Search array - APDB101 Ch4
+                    for (int i = 0; i < itemCount; i++)
+                    {
+                        if (itemName[i] == sellName)
+                        {
+                            found = true;
+                            Console.Write("Qty to sell: ");
+                            int sellQty = int.Parse(Console.ReadLine());
+
+                            if (sellQty > itemQty[i])
+                            {
+                                Console.WriteLine("Not enough stock!");
+                            }
+                            else
+                            {
+                                itemQty[i] = itemQty[i] - sellQty;
+                                double total = sellQty * itemPrice[i];
+                                Console.WriteLine($"Sold! Total: R{total}");
+                            }
+                            break;
+                        }
+                    }
+                    if (!found) Console.WriteLine("Item not found!");
+                    break;
+
+                case 3: // Show Stock
+                    Console.WriteLine("\n--- CURRENT STOCK ---");
+                    double stockValue = 0;
+                    for (int i = 0; i < itemCount; i++)
+                    {
+                        Console.WriteLine($"{itemName[i]}: {itemQty[i]} @ R{itemPrice[i]}");
+                        stockValue = stockValue + (itemQty[i] * itemPrice[i]);
+                    }
+                    Console.WriteLine($"Total stock value: R{stockValue}");
+                    break;
+
+                case 4:
+                    Console.WriteLine("Thanks for using DUT Tuckshop Demo!");
+                    break;
+            }
+        }
+    }
+}
